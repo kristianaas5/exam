@@ -1,0 +1,16 @@
+@page
+@model exam.Areas.Admin.Pages.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h1>Admin Dashboard</h1>
+
+<p>Welcome, @Model.CurrentUser?.UserName!</p>
+
+<div class="list-group">
+    <a class="list-group-item list-group-item-action" asp-area="Admin" asp-page="/Profile">My Profile</a>
+    <a class="list-group-item list-group-item-action" asp-area="" asp-controller="Equipment" asp-action="Index">Manage Equipment</a>
+    <a class="list-group-item list-group-item-action" asp-area="" asp-controller="RentalRequest" asp-action="Index">Manage Rental Requests</a>
+    <a class="list-group-item list-group-item-action" asp-area="" asp-controller="Home" asp-action="Index">Site Home</a>
+</div>

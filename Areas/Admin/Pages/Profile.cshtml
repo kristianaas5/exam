@@ -1,0 +1,24 @@
+@page
+@model exam.Areas.Admin.Pages.ProfileModel
+@{
+    ViewData["Title"] = "Admin Profile";
+}
+
+<h1>Admin Profile</h1>
+
+@if (Model.CurrentUser == null)
+{
+    <div class="alert alert-warning">Unable to load user profile.</div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">@Model.CurrentUser.UserName</h5>
+            <p class="card-text"><strong>Email:</strong> @Model.CurrentUser.Email</p>
+            <p class="card-text"><strong>Id:</strong> @Model.CurrentUser.Id</p>
+            <p class="card-text"><strong>Roles:</strong> @string.Join(", ", Model.Roles)</p>
+            <a class="btn btn-primary" asp-area="Admin" asp-page="/Index">Back to Dashboard</a>
+        </div>
+    </div>
+}
